@@ -3,7 +3,7 @@ from dotenv import load_dotenv
 from anthropic import Anthropic
 
 load_dotenv()
-client = Anthropic(api_key=os.getenv("ANTHROPIC_API_KEY"))
+client = Anthropic(auth_token=os.getenv("ANTHROPIC_API_KEY"))
 
 def ask_claude(question):
     response = client.messages.create(
